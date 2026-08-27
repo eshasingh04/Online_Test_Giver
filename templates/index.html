@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline Exam Test</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>Online Exam Test</h1>
+      <p>PDF/TXT → MCQ Test → Timer → Score & Review</p>
+    </div>
+    <div class="badge">ONLINE READY</div>
+  </header>
+
+  <section id="setup" class="card">
+    <h2>1. Import your question PDF</h2>
+    <p class="muted">Upload an MCQ PDF or TXT. Questions and options are extracted by the server. Source order is preserved, shared passages/data are grouped when detected, and embedded PDF photos are ignored.</p>
+    <form id="uploadForm">
+      <input id="pdf" name="pdf" type="file" accept=".pdf,.txt" required>
+      <button type="submit">Import File</button>
+    </form>
+    <div id="uploadMsg" class="message"></div>
+
+    <div id="settings" class="settings hidden">
+      <div>
+        <label>Questions</label>
+        <input id="numQuestions" type="number" min="1" value="20">
+      </div>
+      <div>
+        <label>Time (minutes)</label>
+        <input id="minutes" type="number" min="1" value="20">
+      </div>
+      <div>
+        <label>Negative marking</label>
+        <input id="negative" type="number" min="0" step="0.01" value="0">
+      </div>
+      <button id="startBtn">Start Test</button>
+    </div>
+  </section>
+
+  <section id="test" class="hidden">
+    <div class="topbar">
+      <div><strong id="testTitle"></strong><span id="progress"></span></div>
+      <div class="timer" id="timer">20:00</div>
+      <button id="submitBtn" class="danger">Submit Test</button>
+    </div>
+
+    <div class="testgrid">
+      <main class="card question-card">
+        <div class="qmeta" id="qmeta"></div>
+        <div id="qtext" class="qtext"></div>
+        <div id="options"></div>
+        <div class="nav">
+          <button id="prevBtn">← Previous</button>
+          <button id="reviewBtn">🔖 Mark for Review</button>
+          <button id="nextBtn">Next →</button>
+        </div>
+      </main>
+      <aside class="card palette">
+        <h3>Questions</h3>
+        <div id="palette"></div>
+        <div class="legend">
+          <span class="dot answered"></span> Answered
+          <span class="dot review"></span> Review
+          <span class="dot"></span> Unanswered
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <h2>Test Result</h2>
+      <div id="summary" class="summary"></div>
+      <div class="result-actions">
+        <button id="reviewAnswers">Review Answers</button>
+        <button id="downloadResult">Download Result TXT</button>
+        <button id="retakeBtn">Retake</button>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
